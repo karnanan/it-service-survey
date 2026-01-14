@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Service Satisfaction Survey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: linear-gradient(135deg, #1E4391 0%, #00A9E0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    /* Monster Animation */
+    .monster-float {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(5deg);
+      }
+    }
+
+    /* Minimal Rating Buttons */
+    .rating-label {
+      width: 2.8rem;
+      height: 2.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 0.85rem;
+      background-color: #FFFFFF;
+      color: #64748B;
+      font-weight: 500;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+
+    .rating-btn:checked+.rating-label {
+      background-color: #1E4391;
+      color: white;
+      border-color: #1E4391;
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 67, 145, 0.3);
+    }
+
+    /* --- Mega Rocket Animation Section --- */
+    #mega-rocket {
+      position: fixed;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 100px;
+      z-index: 100;
+      display: none;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+    }
+
+    @keyframes screen-shake {
+      0% {
+        transform: translate(1px, 1px) rotate(0deg);
+      }
+
+      10% {
+        transform: translate(-1px, -2px) rotate(-1deg);
+      }
+
+      30% {
+        transform: translate(-3px, 0px) rotate(1deg);
+      }
+
+      50% {
+        transform: translate(3px, 2px) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+    }
+
+    .shake {
+      animation: screen-shake 0.2s infinite;
+    }
+
+    @keyframes rocket-launch {
+      0% {
+        bottom: -150px;
+        transform: translateX(-50%) scale(1);
+      }
+
+      20% {
+        bottom: 20px;
+        transform: translateX(-50%) scale(1.3);
+      }
+
+      100% {
+        bottom: 150vh;
+        transform: translateX(-50%) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    .rocket-launching {
+      display: block !important;
+      animation: rocket-launch 1.5s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+    }
+
+    .smoke-effect {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      filter: blur(15px);
+      animation: smoke-expand 1s ease-out forwards;
+      z-index: 5;
+    }
+
+    @keyframes smoke-expand {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .fade-out {
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .show-thanks {
+      animation: fadeInUp 0.8s forwards ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="mega-rocket">🚀</div>
+
+  <div class="glass-card">
+    <div class="bg-[#1E4391] p-8 text-center relative overflow-hidden text-white">
+      <div class="monster-float text-5xl mb-3">🛸</div>
+      <h1 class="text-xl md:text-2xl font-bold">แบบประเมินความพึงพอใจ IT Service</h1>
+    </div>
+
+    <div id="main-content" class="p-6 md:p-8 space-y-6 relative">
+      <p class="text-gray-600 text-sm leading-relaxed text-center">
+        แบบประเมินนี้จัดทำเพื่อประเมินระดับความพึงพอใจของงาน IT Service </br>เพื่อการปรับปรุงและพัฒนางาน
+        รูปแบบให้ตรงตามความต้องการของผู้ใช้งานต่อไป </br>และขอขอบพระคุณท่านที่เสียสละเวลาในการตอบแบบสอบถามในครั้งนี้
+      </p>
+      <form id="surveyForm" class="space-y-6">
+        <div class="space-y-2">
+          <label class="block text-[#1E4391] font-semibold text-sm">🏢 หน่วยงานที่รับบริการ</label>
+          <select id="department" name="department" required class="w-full p-3 border-2 border-[#5CB8D1]/20 rounded-xl bg-white text-sm outline-none">
+                        <option value="">-- กำลังโหลด --</option>
+                    </select>
+        </div>
+        <div class="text-center mb-4">
+          <h2 class="text-[#1E4391] text-xl font-bold">
+            ความพึงพอใจในการใช้บริการ IT Service
+          </h2>
+          <p class="text-sm text-gray-500 mt-1">
+            โปรดให้คะแนนความพึงพอใจของท่านในแต่ละข้อ </br>ซึ่งมีเกณฑ์การให้คะแนน ระดับความพึงพอใจ 5 ระดับ ได้แก่
+          </p>
+          <p class="text-sm text-gray-500 mt-1">
+            1 😡 = ควรปรับปรุง, 2 😤 = พอใช้, 3 🙂 = ปานกลาง, 4 😀 = ดี, 5 🥰 = ดีมาก
+          </p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-2xl space-y-4">
+
+          <div class="py-2 border-b border-gray-100">
+            <p class="text-gray-700 text-sm mb-3 font-medium">1. ให้คำปรึกษา และตอบข้อซักถามได้อย่างชัดเจน</p>
+            <div class="flex justify-between px-2">
+              <input type="radio" id="q1_5" name="q1" value="5" class="hidden rating-btn" required><label for="q1_5" class="rating-label">5</label>
+              <input type="radio" id="q1_4" name="q1" value="4" class="hidden rating-btn"><label for="q1_4" class="rating-label">4</label>
+              <input type="radio" id="q1_3" name="q1" value="3" class="hidden rating-btn"><label for="q1_3" class="rating-label">3</label>
+              <input type="radio" id="q1_2" name="q1" value="2" class="hidden rating-btn"><label for="q1_2" class="rating-label">2</label>
+              <input type="radio" id="q1_1" name="q1" value="1" class="hidden rating-btn"><label for="q1_1" class="rating-label">1</label>
+            </div>
+          </div>
+          <div class="py-2 border-b border-gray-100">
+            <p class="text-gray-700 text-sm mb-3 font-medium">2. ให้บริการด้วยความสุภาพ สะดวก รวดเร็ว กระตือรือร้น
+              และเต็มใจให้บริการ</p>
+            <div class="flex justify-between px-2">
+              <input type="radio" id="q2_5" name="q2" value="5" class="hidden rating-btn" required><label for="q2_5" class="rating-label">5</label>
+              <input type="radio" id="q2_4" name="q2" value="4" class="hidden rating-btn"><label for="q2_4" class="rating-label">4</label>
+              <input type="radio" id="q2_3" name="q2" value="3" class="hidden rating-btn"><label for="q2_3" class="rating-label">3</label>
+              <input type="radio" id="q2_2" name="q2" value="2" class="hidden rating-btn"><label for="q2_2" class="rating-label">2</label>
+              <input type="radio" id="q2_1" name="q2" value="1" class="hidden rating-btn"><label for="q2_1" class="rating-label">1</label>
+            </div>
+          </div>
+          <div class="py-2">
+            <p class="text-gray-700 text-sm mb-3 font-medium">3. ให้บริการด้วยความรวดเร็วและถูกต้อง</p>
+            <div class="flex justify-between px-2">
+              <input type="radio" id="q3_5" name="q3" value="5" class="hidden rating-btn" required><label for="q3_5" class="rating-label">5</label>
+              <input type="radio" id="q3_4" name="q3" value="4" class="hidden rating-btn"><label for="q3_4" class="rating-label">4</label>
+              <input type="radio" id="q3_3" name="q3" value="3" class="hidden rating-btn"><label for="q3_3" class="rating-label">3</label>
+              <input type="radio" id="q3_2" name="q3" value="2" class="hidden rating-btn"><label for="q3_2" class="rating-label">2</label>
+              <input type="radio" id="q3_1" name="q3" value="1" class="hidden rating-btn"><label for="q3_1" class="rating-label">1</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-[#1E4391] font-semibold text-sm">💬 ข้อคิดเห็นและข้อเสนอแนะเพิ่มเติม</label>
+          <textarea name="comment" rows="2" class="w-full p-3 border-2 border-[#5CB8D1]/20 rounded-xl outline-none text-sm bg-white" placeholder="พิมพ์ข้อความ..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="w-full bg-[#00A9E0] hover:bg-[#1E4391] text-white font-bold py-4 rounded-2xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 relative">
+                    <span id="btn-text">ส่งแบบประเมินให้เรา 🚀</span>
+                </button>
+      </form>
+    </div>
+
+    <div id="thanks-content" class="hidden text-center py-16 px-8">
+      <div class="text-7xl mb-4">👨‍🚀</div>
+      <h2 class="text-[#1E4391] text-2xl font-bold mb-2">ภารกิจสำเร็จ!</h2>
+      <p class="text-gray-500 text-sm">ได้รับข้อมูลของคุณเรียบร้อยแล้วค่ะ</p>
+      <button onclick="resetSurvey()" class="mt-8 text-[#00A9E0] text-sm underline font-medium">ส่งอีกครั้ง</button>
+    </div>
+  </div>
+
+  <script>
+    // ประกาศตัวแปรหลัก
+    const form = document.getElementById('surveyForm');
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btn-text');
+    const mainContent = document.getElementById('main-content');
+    const thanksContent = document.getElementById('thanks-content');
+    const megaRocket = document.getElementById('mega-rocket');
+    const container = document.querySelector('.glass-card');
+
+    // 1. โหลดข้อมูลหน่วยงานเมื่อเปิดหน้าเว็บ
+    window.onload = () => {
+        google.script.run.withSuccessHandler(depts => {
+            const select = document.getElementById('department');
+            if (depts && depts.length > 0) {
+                select.innerHTML = '<option value="">-- เลือกหน่วยงาน --</option>';
+                depts.forEach(d => {
+                    select.innerHTML += `<option value="${d}">${d}</option>`;
+                });
+            } else {
+                select.innerHTML = '<option value="">-- ไม่พบข้อมูลหน่วยงาน --</option>';
+            }
+        }).getDepartments();
+    };
+
+    // 2. ฟังก์ชัน Reset หน้าจอเพื่อส่งใหม่ (แก้ปัญหาหน้าขาว)
+    function resetSurvey() {
+        form.reset(); // ล้างข้อมูลที่กรอกไว้
+        thanksContent.classList.add('hidden');
+        thanksContent.classList.remove('show-thanks');
+        mainContent.classList.remove('hidden', 'fade-out');
+        mainContent.style.opacity = '1';
+        btn.disabled = false;
+        btnText.innerText = 'ส่งแบบประเมิน 🚀';
+        
+        // ลบควันเก่าๆ ออกจากหน้าจอ
+        const oldSmokes = document.querySelectorAll('.smoke-effect');
+        oldSmokes.forEach(el => el.remove());
+        
+        // รีเซ็ตตำแหน่งจรวด
+        megaRocket.classList.remove('rocket-launching');
+    }
+
+    // 3. ฟังก์ชันหลักเมื่อกดปุ่มส่ง
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        // --- ส่วนตรวจสอบข้อมูล (Validation) ---
+        const dept = document.getElementById('department').value;
+        const q1 = form.q1.value;
+        const q2 = form.q2.value;
+        const q3 = form.q3.value;
+
+        // ถ้าข้อมูลไม่ครบ ให้แจ้งเตือนและสั่น
+        if (!dept || !q1 || !q2 || !q3) {
+            container.classList.add('shake');
+            setTimeout(() => container.classList.remove('shake'), 500);
+            alert('กรุณาเลือกหน่วยงานและให้คะแนนให้ครบทุกข้อก่อนส่ง 🙏');
+            return;
+        }
+
+        // --- เริ่มต้นแอนิเมชันปล่อยจรวด ---
+        btn.disabled = true;
+        btnText.innerText = 'กำลังส่งแบบประเมิน...';
+
+        container.classList.add('shake');
+        
+        // รีเซ็ตแอนิเมชันจรวดเพื่อให้พุ่งใหม่ได้ทุกรอบ
+        megaRocket.classList.remove('rocket-launching');
+        void megaRocket.offsetWidth; // เทคนิค Force Reflow เพื่อ Restart Animation
+        megaRocket.classList.add('rocket-launching');
+
+        // สร้างเอฟเฟกต์ควัน
+        for(let i = 0; i < 6; i++) {
+            setTimeout(() => {
+                const smoke = document.createElement('div');
+                smoke.className = 'smoke-effect';
+                const rect = btn.getBoundingClientRect();
+                smoke.style.left = (rect.left + (btn.offsetWidth / 2) - 40) + 'px';
+                smoke.style.top = (rect.top + window.scrollY + (btn.offsetHeight / 2) - 40) + 'px';
+                document.body.appendChild(smoke);
+            }, i * 150);
+        }
+
+        // เตรียมข้อมูลส่งไป Apps Script
+        const formData = {
+            department: dept,
+            q1: q1,
+            q2: q2,
+            q3: q3,
+            comment: form.comment.value
+        };
+
+        // 4. ส่งข้อมูลไปยัง Apps Script
+        google.script.run.withSuccessHandler((response) => {
+            // รอให้จรวดพุ่งพ้นจอไปก่อนค่อยเปลี่ยนหน้า
+            setTimeout(() => {
+                container.classList.remove('shake');
+                mainContent.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    mainContent.classList.add('hidden');
+                    thanksContent.classList.remove('hidden');
+                    thanksContent.classList.add('show-thanks');
+                }, 500);
+            }, 1200);
+        }).withFailureHandler((err) => {
+            alert('เกิดข้อผิดพลาดในการส่งข้อมูล: ' + err);
+            btn.disabled = false;
+            btnText.innerText = 'ลองใหม่อีกครั้ง 🚀';
+            container.classList.remove('shake');
+        }).doPost(formData);
+    });
+  </script>
+</body>
+
+</html>
